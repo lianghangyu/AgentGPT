@@ -157,7 +157,7 @@
     }
     const oriented = core.orientCanonical(state.facelets);
     if (!oriented) {
-      setStatus("六个中心对不上。需要两个黄心，并且蓝心对面是其中一个黄心，绿心对面是另一个黄心。");
+      setStatus("六个中心对不上。需要两个黄心相对，蓝心和绿心相对，红心和橙心相对。");
       return;
     }
     const mapped = core.toLogical(oriented.state);
@@ -175,7 +175,7 @@
         if (state.solution.length === 0) {
           setStatus("已经是还原状态。");
         } else {
-          setStatus("已摆成蓝心朝下、绿心朝前。共 " + state.solution.length + " 步。");
+          setStatus("已摆成黄心朝下、绿心朝前。共 " + state.solution.length + " 步。");
         }
         render();
       } catch (error) {
